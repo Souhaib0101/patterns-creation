@@ -29,7 +29,7 @@ public final class AccountRepositoryImpl implements AccountRepository {
     }
 
     @Override
-    public BankAccount save(BankAccount account) {
+    public synchronized BankAccount save(BankAccount account) {
         Objects.requireNonNull(account, "account");
         long accountId = ++accountCount;
         account.setAccountId(accountId);
@@ -38,12 +38,12 @@ public final class AccountRepositoryImpl implements AccountRepository {
     }
 
     @Override
-    public List<BankAccount> findAll() {
+    public synchronized List<BankAccount> findAll() {
         return new ArrayList<>(accounts.values());
     }
 
     @Override
-    public Optional<BankAccount> findById(Long accountId) {
+    public synchronized Optional<BankAccount> findById(Long accountId) {
         return Optional.ofNullable(accounts.get(accountId));
     }
 
@@ -53,7 +53,7 @@ public final class AccountRepositoryImpl implements AccountRepository {
     }
 
     @Override
-    public BankAccount update(BankAccount account) {
+    public synchronized BankAccount update(BankAccount account) {
         Long accountId = account.getAccountId();
         if (accounts.replace(accountId, account) == null) {
             throw new NoSuchElementException("Unknown account: " + accountId);
@@ -62,7 +62,7 @@ public final class AccountRepositoryImpl implements AccountRepository {
     }
 
     @Override
-    public void deleteById(Long accountId) {
+    public synchronized void deleteById(Long accountId) {
         accounts.remove(accountId);
     }
 
