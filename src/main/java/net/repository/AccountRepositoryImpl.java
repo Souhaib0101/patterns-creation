@@ -1,6 +1,9 @@
 package net.repository;
 
 import net.model.BankAccount;
+import net.model.AccountStatus;
+import net.model.AccountType;
+import net.model.BankDirector;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -9,6 +12,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 
 public class AccountRepositoryImpl implements AccountRepository {
@@ -51,5 +55,18 @@ public class AccountRepositoryImpl implements AccountRepository {
     @Override
     public void deleteById(Long accountId) {
         accounts.remove(accountId);
+    }
+
+    public void populateData() {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (int i = 0; i < 10; i++) {
+            BankAccount account = BankDirector.accountBuilder()
+                    .balance(random.nextDouble(10_000, 20_000))
+                    .currency(random.nextBoolean() ? "MAD" : "USD")
+                    .type(random.nextBoolean() ? AccountType.CURRENT_ACCOUNT : AccountType.SAVING_ACCOUNT)
+                    .status(random.nextBoolean() ? AccountStatus.CREATED : AccountStatus.ACTIVATED)
+                    .build();
+            save(account);
+        }
     }
 }
