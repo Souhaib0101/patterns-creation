@@ -1,11 +1,12 @@
 package net.model;
 
-public class BankAccount {
+public class BankAccount implements Cloneable {
     private Long accountId;
     private double balance;
     private String currency;
     private AccountType type;
     private AccountStatus status;
+    private Customer customer;
 
     public BankAccount() {
     }
@@ -59,6 +60,14 @@ public class BankAccount {
         this.status = status;
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
     public static AccountBuilder builder() {
         return new AccountBuilder();
     }
@@ -69,6 +78,7 @@ public class BankAccount {
         private String currency;
         private AccountType type;
         private AccountStatus status;
+        private Customer customer;
 
         private AccountBuilder() {
         }
@@ -98,8 +108,24 @@ public class BankAccount {
             return this;
         }
 
+        public AccountBuilder customer(Customer customer) {
+            this.customer = customer;
+            return this;
+        }
+
         public BankAccount build() {
-            return new BankAccount(accountId, balance, currency, type, status);
+            BankAccount account = new BankAccount(accountId, balance, currency, type, status);
+            account.customer = customer;
+            return account;
+        }
+    }
+
+    @Override
+    public BankAccount clone() {
+        try {
+            return (BankAccount) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
         }
     }
 
@@ -111,6 +137,7 @@ public class BankAccount {
                 ", currency='" + currency + '\'' +
                 ", type=" + type +
                 ", status=" + status +
+                ", customer=" + customer +
                 '}';
     }
 }
