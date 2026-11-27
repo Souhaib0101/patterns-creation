@@ -123,7 +123,9 @@ public class BankAccount implements Cloneable {
     @Override
     public BankAccount clone() {
         try {
-            return (BankAccount) super.clone();
+            BankAccount copy = (BankAccount) super.clone();
+            copy.customer = customer == null ? null : customer.clone();
+            return copy;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError(e);
         }

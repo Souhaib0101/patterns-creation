@@ -1,6 +1,6 @@
 package net.model;
 
-public class Customer {
+public class Customer implements Cloneable {
     private final Long id;
     private String name;
 
@@ -19,6 +19,15 @@ public class Customer {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    @Override
+    public Customer clone() {
+        try {
+            return (Customer) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 
     @Override
