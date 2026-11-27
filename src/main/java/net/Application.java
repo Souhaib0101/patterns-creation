@@ -8,7 +8,11 @@ import net.util.JsonSerializer;
 
 public class Application {
     public static void main(String[] args) {
-        AccountRepositoryImpl repository = new AccountRepositoryImpl();
+        AccountRepositoryImpl repository = AccountRepositoryImpl.getInstance();
+        if (repository != AccountRepositoryImpl.getInstance()) {
+            throw new IllegalStateException("The repository should have only one instance");
+        }
+        System.out.println("Singleton : la même instance est partagée.");
         repository.populateData();
         JsonSerializer<BankAccount> serializer = new JsonSerializer<>();
 

@@ -1,8 +1,8 @@
 package net.repository;
 
-import net.model.BankAccount;
 import net.model.AccountStatus;
 import net.model.AccountType;
+import net.model.BankAccount;
 import net.model.BankDirector;
 
 import java.util.ArrayList;
@@ -15,9 +15,18 @@ import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 
-public class AccountRepositoryImpl implements AccountRepository {
+public final class AccountRepositoryImpl implements AccountRepository {
+    private static final AccountRepositoryImpl INSTANCE = new AccountRepositoryImpl();
+
     private final Map<Long, BankAccount> accounts = new LinkedHashMap<>();
     private long accountCount;
+
+    private AccountRepositoryImpl() {
+    }
+
+    public static AccountRepositoryImpl getInstance() {
+        return INSTANCE;
+    }
 
     @Override
     public BankAccount save(BankAccount account) {
